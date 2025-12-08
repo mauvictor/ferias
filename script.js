@@ -1,6 +1,6 @@
 function atualizar() {
   const agora = new Date();
-  const destino = new Date("2025-12-13T00:00:00");
+  const destino = new Date("2026-02-02T00:00:00");
 
   // Zera hora de hoje para comparar apenas datas completas
   const hojeZerado = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
@@ -12,19 +12,19 @@ function atualizar() {
   let mensagem;
 
   if (diffDias > 0) {
-    mensagem = `${diffDias} dia(s) para a viagem!`;
+    mensagem = `${diffDias} dia(s) para as aulas!`;
 
   } else if (diffDias === 0 && agora >= destino) {
-    // Chegou dia 13/12/2025 e já passou da meia-noite
-    mensagem = "A viagem é hoje! ✈️";
+    // Chegou o dia e já passou da meia-noite
+    mensagem = "As férias terminam hoje! ✈️";
 
   } else if (diffDias === 0 && agora < destino) {
-    // Estamos no dia 12 ainda, mas diffDias já virou 0 pela lógica de data — corrigimos aqui
-    mensagem = "Algumas horas para a viagem!";
+    // Estamos no dia ainda, mas diffDias já virou 0 pela lógica de data — corrigimos aqui
+    mensagem = "Algumas horas para as aulas!";
 
   } else {
-    // Depois do dia 13
-    mensagem = `A viagem já passou há ${Math.abs(diffDias)} dia(s).`;
+    // Depois do dia
+    mensagem = `As férias já passaram há ${Math.abs(diffDias)} dia(s).`;
   }
 
   document.getElementById("dias").textContent = mensagem;
